@@ -1,0 +1,24 @@
+{
+  "title": "星河渐起 · Where the Stars Rise",
+  "composer": "Original procedural score for 空中之城",
+  "bpm": 72,
+  "key": "D minor",
+  "bars": 48,
+  "duration": 160,
+  "sampleRate": 48000,
+  "lufs": -15.55,
+  "peakDb": -1.1,
+  "layout": "bars 1–4 prelude / 5–8 piano call / 9–12 Theme A piano / 13–16 cello + horns + pulse / 17–24 high strings swell / 25–28 horn lead + choir / 29–32 breath + piano theme / 33–40 full climax / 41–44 release / 45–48 piano outro",
+  "motif": "Original 8th-note ostinato and A/B/C melodies; no quoted or sampled material.",
+  "layers": [
+    "felt piano ostinato",
+    "string ensemble",
+    "horn",
+    "wordless choir",
+    "sub bass",
+    "low-string spiccato pulse",
+    "timpani",
+    "glass celesta",
+    "noise risers & impacts"
+  ]
+}

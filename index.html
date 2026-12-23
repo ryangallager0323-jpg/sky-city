@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
   <meta name="theme-color" content="#04061a" />
   <title>空中之城 · Castle in the Sky</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=20261223-music1" />
   <script type="importmap">
     {
       "imports": {
@@ -38,6 +38,18 @@
       </div>
     </header>
 
+    <button
+      id="music-toggle"
+      class="music-toggle"
+      type="button"
+      data-state="loading"
+      aria-label="播放背景音乐《星河渐起》"
+      aria-pressed="false"
+    >
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music-label" id="music-label">配乐加载中</span>
+    </button>
+
     <footer class="hud-bottom">
       <p class="poem">
         云海之上，有人为你看亮了一座城。
@@ -48,6 +60,16 @@
     </footer>
   </div>
 
+  <audio
+    id="score"
+    src="./assets/audio/sky-city-music.m4a"
+    preload="auto"
+    autoplay
+    loop
+    playsinline
+    aria-hidden="true"
+  ></audio>
+  <script type="module" src="./music.js?v=20261223-music1"></script>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
