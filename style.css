@@ -1,0 +1,308 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #04061a;
+  color: #e9ecff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+  outline: none;
+}
+
+/* ---------- HUD ---------- */
+#ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease 0.25s;
+}
+
+body.ready #ui {
+  opacity: 1;
+}
+
+#ui::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 170px;
+  background: linear-gradient(to bottom, rgba(3, 5, 20, 0.72), rgba(3, 5, 20, 0));
+}
+
+#ui::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 210px;
+  background: linear-gradient(to top, rgba(3, 5, 20, 0.8), rgba(3, 5, 20, 0));
+}
+
+.hud-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: calc(22px + env(safe-area-inset-top)) 26px 0 26px;
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.brand-mark {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1;
+  color: #f5c982;
+  text-shadow: 0 0 14px rgba(245, 201, 130, 0.85);
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: 0.34em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.brand p {
+  margin: 8px 0 0;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.27em;
+  color: rgba(205, 215, 255, 0.58);
+  white-space: nowrap;
+}
+
+.hud-actions {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+  padding-top: 2px;
+}
+
+.hud-actions button {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(197, 208, 255, 0.3);
+  background: rgba(15, 20, 50, 0.42);
+  color: rgba(233, 238, 255, 0.88);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+.hud-actions button:hover {
+  background: rgba(38, 48, 104, 0.55);
+  border-color: rgba(220, 228, 255, 0.55);
+}
+
+.hud-actions button:active {
+  transform: scale(0.96);
+}
+
+.hud-actions button:disabled {
+  opacity: 0.55;
+}
+
+.hud-bottom {
+  position: absolute;
+  z-index: 2;
+  left: 26px;
+  right: 26px;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.poem {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  font-size: 14.5px;
+  letter-spacing: 0.14em;
+  line-height: 1.95;
+  color: rgba(236, 240, 255, 0.88);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+}
+
+.poem span {
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: rgba(190, 203, 255, 0.55);
+  transition: opacity 0.6s ease;
+}
+
+body.interacted .poem span {
+  opacity: 0.4;
+}
+
+.tech {
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  color: rgba(190, 203, 255, 0.42);
+  white-space: nowrap;
+  padding-bottom: 3px;
+}
+
+/* ---------- loading screen ---------- */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  background:
+    radial-gradient(ellipse at 62% 34%, rgba(45, 40, 104, 0.55), transparent 55%),
+    radial-gradient(ellipse at 30% 80%, rgba(60, 34, 78, 0.4), transparent 60%),
+    #04061a;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+body.ready #loading {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  margin-left: 0.42em;
+  color: rgba(238, 241, 255, 0.94);
+  text-shadow: 0 0 26px rgba(160, 176, 255, 0.35);
+}
+
+.loading-line {
+  width: 78px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 201, 130, 0.9), transparent);
+  animation: breathe 2.1s ease-in-out infinite;
+}
+
+.loading-sub {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  margin-left: 0.3em;
+  color: rgba(196, 207, 255, 0.55);
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.28; transform: scaleX(0.72); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+/* ---------- export mode (clean canvas) ---------- */
+html.export #ui,
+html.export #loading {
+  display: none !important;
+}
+
+@media (max-width: 560px) {
+  .hud-top {
+    padding: calc(18px + env(safe-area-inset-top)) 18px 0 18px;
+    gap: 10px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand h1 {
+    font-size: 18px;
+    letter-spacing: 0.28em;
+  }
+  .brand p {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    margin-top: 6px;
+  }
+  .brand-mark {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .hud-actions {
+    gap: 6px;
+  }
+  .hud-actions button {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 7px 10px;
+  }
+  .hud-bottom {
+    left: 18px;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .poem {
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+  }
+  .tech {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .hud-top {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  .brand h1 {
+    font-size: 17px;
+  }
+  .brand p {
+    display: none;
+  }
+  .hud-bottom {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .poem {
+    font-size: 12px;
+  }
+  .poem span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-line {
+    animation: none;
+    opacity: 0.8;
+  }
+}
