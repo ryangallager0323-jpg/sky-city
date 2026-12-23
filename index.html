@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#04061a" />
+  <title>空中之城 · Castle in the Sky</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="星空下的空中之城与仰望的大人和孩子"></canvas>
+
+  <div id="loading">
+    <div class="loading-title">空中之城</div>
+    <div class="loading-line"></div>
+    <div class="loading-sub">正在点亮星空…</div>
+  </div>
+
+  <div id="ui">
+    <header class="hud-top">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div class="brand-text">
+          <h1>空中之城</h1>
+          <p>CASTLE IN THE SKY · NIGHT STUDY</p>
+        </div>
+      </div>
+      <div class="hud-actions">
+        <button id="reset" type="button">回到初见</button>
+        <button id="save" type="button">保存画面</button>
+      </div>
+    </header>
+
+    <footer class="hud-bottom">
+      <p class="poem">
+        云海之上，有人为你看亮了一座城。
+        <br />
+        <span>拖动旋转 · 双指缩放</span>
+      </p>
+      <div class="tech">THREE.JS · PROCEDURAL 3D</div>
+    </footer>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
